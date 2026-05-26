@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P18-Dev | Pascal Ubah</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body.desktop-cursor {
+      cursor: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    section {
+      padding: 100px 8%;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .animate-section {
+      animation: fadeInUp 0.7s ease-out forwards;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #cccccc;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 4px;
+      background: #00c896;
+      border-radius: 50px;
+      margin: 18px auto 60px;
+    }
+
+    p {
+      color: #cccccc;
+      line-height: 1.8;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00c896;
+      border-radius: 30px;
+    }
+
+    /* Fade Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== LOADER ===== */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 999999;
+      transition: opacity 0.8s ease;
+    }
+
+    .loader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .loader-logo span {
+      color: #00c896;
+    }
+
+    .loader-bar {
+      width: 220px;
+      height: 4px;
+      background: #1a1a1a;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+
+    .loader-bar::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 4px;
+      background: #00c896;
+      animation: loadBar 2s linear forwards;
+    }
+
+    @keyframes loadBar {
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor-dot,
+    .cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 999999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #00c896;
+      border-radius: 50%;
+    }
+
+    .cursor-outline {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #00c896;
+      border-radius: 50%;
+      transition: width 0.3s ease, height 0.3s ease, border 0.3s ease;
+    }
+
+    .cursor-hover {
+      width: 50px !important;
+      height: 50px !important;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .nav-container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .logo span {
+      color: #00c896;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #00c896;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.7rem;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .profile-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-border {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: conic-gradient(#00c896, transparent, #00c896);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotateBorder 3s linear infinite;
+      position: relative;
+    }
+
+    @keyframes rotateBorder {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #0a0a0a;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 15px #00c896;
+      }
+
+      50% {
+        box-shadow: 0 0 40px #00c896;
+      }
+
+      100% {
+        box-shadow: 0 0 15px #00c896;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #00c896;
+      color: #0a0a0a;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero-text h1 span {
+      color: #00c896;
+    }
+
+    .typing-container {
+      font-size: 1.5rem;
+      color: #00c896;
+      font-weight: 600;
+      margin-bottom: 25px;
+      min-height: 40px;
+    }
+
+    .cursor {
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .hero-text p {
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #00c896;
+      color: #0a0a0a;
+    }
+
+    .btn-outline {
+      border: 2px solid #00c896;
+      color: #00c896;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 200, 150, 0.5);
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: #111111;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #00c896;
+      margin-bottom: 10px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .stat-label {
+      color: #cccccc;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-tags {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 10px 18px;
+      border-radius: 50px;
+      background: #1a1a1a;
+      border: 1px solid #00c896;
+      color: #ffffff;
+    }
+
+    .skill {
+      margin-bottom: 30px;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 14px;
+      background: #2a2a2a;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 50px;
+      background: linear-gradient(to right, #00c896, #00a876);
+      transition: width 1.5s ease-out;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #1a1a1a;
+      border-radius: 16px;
+      border: 1px solid #2a2a2a;
+      padding: 30px;
+      transition: 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border: 1px solid #00c896;
+      box-shadow: 0 0 30px rgba(0, 200, 150, 0.2);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .service-card:hover .service-icon {
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .service-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+    }
+
+    .portfolio-card {
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      border-color: #00c896;
+      box-shadow: 0 0 25px rgba(0, 200, 150, 0.15);
+    }
+
+    .portfolio-image {
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-card:hover .portfolio-image img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-content {
+      padding: 25px;
+    }
+
+    .portfolio-content h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .portfolio-badge {
+      display: inline-block;
+      background: #00c896;
+      color: #0a0a0a;
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: #1a1a1a;
+      border-radius: 16px;
+      border-left: 4px solid #00c896;
+      padding: 30px;
+    }
+
+    .quote-mark {
+      font-size: 4rem;
+      color: #00c896;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .testimonial-business {
+      color: #00c896;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+    }
+
+    .contact-block {
+      margin-bottom: 35px;
+    }
+
+    .contact-block h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .contact-block a,
+    .contact-block p {
+      color: #cccccc;
+    }
+
+    .contact-form {
+      background: #111111;
+      padding: 35px;
+      border-radius: 16px;
+      border: 1px solid #1f1f1f;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border: 1px solid #00c896;
+      box-shadow: 0 0 10px rgba(0, 200, 150, 0.3);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* ===== WHATSAPP ===== */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-size: 1.8rem;
+      z-index: 9999;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #25D366;
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .tooltip {
+      position: absolute;
+      right: 75px;
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+      white-space: nowrap;
+      border: 1px solid #2a2a2a;
+    }
+
+    .whatsapp-btn:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 50px 20px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00c896;
+      margin-bottom: 15px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-text {
+      color: #cccccc;
+      margin-bottom: 15px;
+    }
+
+    .footer-copy {
+      color: #555555;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .portfolio-grid,
+      .testimonial-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        cursor: default !important;
+      }
+
+      .cursor-dot,
+      .cursor-outline {
+        display: none;
+      }
+
+      section {
+        padding: 80px 7%;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.98);
+        flex-direction: column;
+        padding: 30px;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+        animation: fadeInUp 0.4s ease;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero-grid {
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.7rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .typing-container {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 70px 5%;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-number {
+        font-size: 2.2rem;
+      }
+
+      .profile-border {
+        width: 200px;
+        height: 200px;
+      }
+
+      .profile-img {
+        width: 170px;
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">P<span>18</span>-Dev</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">P<span>18</span>-Dev</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+
+        <div class="profile-wrapper">
+          <div class="profile-border" id="profileParallax">
+            <img src="mypic.jpg" alt="Pascal Ubah" class="profile-img">
+          </div>
+        </div>
+
+        <div class="hero-text">
+          <div class="hero-badge">
+            Available for hire 🟢
+          </div>
+
+          <h1>
+            Hi, I'm <span>Pascal Ubah</span>
+          </h1>
+
+          <div class="typing-container">
+            <span id="typing"></span><span class="cursor">|</span>
+          </div>
+
+          <p>
+            I help local businesses, hotels, schools, and organizations across Nigeria and Africa build a powerful online presence through clean, affordable, and professional websites. I am passionate about helping African businesses and individuals gain visibility in the digital world.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Hire Me</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS SECTION ===== -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="10">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="5">0</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+
+      <div class="about-grid">
+
+        <div>
+          <p>
+            My name is Pascal Ubah, the founder of P18-Dev. I am an 18-year-old freelance web developer based in Nigeria with 4 years of coding experience. I learned web development at NIIT and have since built websites for real clients including hotels, schools, and local businesses. I am passionate about using technology to solve real problems and bring African businesses into the digital world where they belong.
+          </p>
+
+          <div class="about-tags">
+            <div class="tag">📍 Nigeria</div>
+            <div class="tag">🎓 NIIT Certified</div>
+          </div>
+        </div>
+
+        <div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <span>HTML & CSS</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <span>JavaScript</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="75%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <span>PHP</span>
+              <span>65%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="65%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <span>Python</span>
+              <span>60%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="60%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <span>Website Design</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-width="85%"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section id="services">
+    <div class="container">
+
+      <h2 class="section-title">What I Offer</h2>
+      <div class="section-line"></div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Website Design</h3>
+          <p>
+            Clean, modern, and visually appealing website designs tailored to represent your brand professionally online.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>Website Development</h3>
+          <p>
+            Fully functional websites built with HTML, CSS, JavaScript, PHP, and Python — fast, responsive, and ready for real users.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏫</div>
+          <h3>School Websites</h3>
+          <p>
+            Professional websites for schools that display information, announcements, and contacts clearly for parents and students.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏨</div>
+          <h3>Hotel Websites</h3>
+          <p>
+            Elegant hotel websites that showcase your rooms, facilities, and location to attract more guests and bookings.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Business Websites</h3>
+          <p>
+            Custom websites for local businesses that increase visibility, build credibility, and attract new customers every day.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Website Maintenance</h3>
+          <p>
+            Ongoing support and updates to keep your website working perfectly, looking fresh, and running fast at all times.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO SECTION ===== -->
+  <section id="portfolio">
+    <div class="container">
+
+      <h2 class="section-title">My Work</h2>
+      <p class="section-subtitle">
+        Projects I have delivered for real clients
+      </p>
+      <div class="section-line"></div>
+
+      <div class="portfolio-grid">
+
+        <div class="portfolio-card">
+          <div class="portfolio-image">
+            <img src="hotels.jpg" alt="The Lounge Inn Website">
+          </div>
+
+          <div class="portfolio-content">
+            <h3>The Lounge Inn</h3>
+
+            <p>
+              A professional hotel website built to showcase the hotel's rooms, facilities, and location to attract more guests online.
+            </p>
+
+            <div class="portfolio-badge">
+              Hotel Website
+            </div>
+
+            <br>
+
+            <a href="https://pascalub.github.io/P18-DE/" target="_blank" class="btn btn-primary">
+              View Live Site
+            </a>
+          </div>
+        </div>
+
+        <!-- TO ADD A NEW PROJECT: copy this entire card block, remove style="display:none", fill in your image src, title, description, badge text, and href link, then save and re-upload to GitHub -->
+        <div class="portfolio-card" style="display:none">
+          <div class="portfolio-image">
+            <img src="" alt="">
+          </div>
+
+          <div class="portfolio-content">
+            <h3>Project Title</h3>
+
+            <p>
+              Project description goes here.
+            </p>
+
+            <div class="portfolio-badge">
+              Website Type
+            </div>
+
+            <br>
+
+            <a href="#" target="_blank" class="btn btn-primary">
+              View Live Site
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section id="testimonials">
+    <div class="container">
+
+      <h2 class="section-title">What Clients Say</h2>
+      <div class="section-line"></div>
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+
+          <p class="testimonial-text">
+            P18-Dev delivered our hotel website professionally and on time. The result was clean, modern, and exactly what we needed for our business.
+          </p>
+
+          <div class="testimonial-name">
+            The Lounge Inn
+          </div>
+
+          <div class="testimonial-business">
+            Hotel Client, Nigeria
+          </div>
+        </div>
+
+        <!-- TO ADD A NEW TESTIMONIAL: copy this card block and fill in the new client's quote, name, and business name -->
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">
+        Ready to bring your business online? Let's talk.
+      </p>
+      <div class="section-line"></div>
+
+      <div class="contact-grid">
+
+        <div>
+
+          <div class="contact-block">
+            <h3>📞 Phone / WhatsApp</h3>
+            <a href="tel:09127413559">0912 741 3559</a>
+          </div>
+
+          <div class="contact-block">
+            <h3>📧 Email</h3>
+            <a href="mailto:pascaluba154@gmail.com">
+              pascaluba154@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-block">
+            <h3>🌍 Based In</h3>
+            <p>
+              Nigeria 🇳🇬 — Available for clients across Africa and worldwide.
+            </p>
+          </div>
+
+        </div>
+
+        <div>
+
+          <form class="contact-form" id="contactForm">
+
+            <div class="form-group">
+              <input type="text" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <input type="text" placeholder="What do you need help with?" required>
+            </div>
+
+            <div class="form-group">
+              <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Send Message
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== WHATSAPP BUTTON ===== -->
+  <!-- ===== WHATSAPP BUTTON ===== -->
+  <a href="https://wa.me/2349127413559" target="_blank" class="whatsapp-btn">
+    <span class="tooltip">Chat on WhatsApp</span>
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">
+      P18-Dev
+    </div>
+
+    <div class="footer-text">
+      Helping businesses across Africa go digital — one website at a time.
+    </div>
+
+    <div class="footer-copy">
+      © 2026 P18-Dev. Built with ❤️ by Pascal Ubah.
+    </div>
+  </footer>
+
+  <script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('fade-out');
+      }, 2000);
+    });
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ===== MOBILE MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // ===== INTERSECTION OBSERVER =====
+    const sections = document.querySelectorAll('section');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-section');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // ===== CUSTOM CURSOR =====
+    if (window.innerWidth > 768) {
+      document.body.classList.add('desktop-cursor');
+
+      const cursorDot = document.querySelector('.cursor-dot');
+      const cursorOutline = document.querySelector('.cursor-outline');
+
+      let mouseX = 0;
+      let mouseY = 0;
+      let outlineX = 0;
+      let outlineY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      function animateCursor() {
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+
+        cursorOutline.style.left = outlineX + 'px';
+        cursorOutline.style.top = outlineY + 'px';
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+
+      const hoverElements = document.querySelectorAll('a, button');
+
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorOutline.classList.add('cursor-hover');
+        });
+
+        el.addEventListener('mouseleave', () => {
+          cursorOutline.classList.remove('cursor-hover');
+        });
+      });
+    }
+
+    // ===== TYPING EFFECT =====
+    const typingElement = document.getElementById('typing');
+
+    const words = [
+      'Web Developer',
+      'Digital Solutions Expert',
+      'Frontend Specialist',
+      'Your Tech Partner in Africa'
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+
+      if (!deleting) {
+        typingElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1400);
+          return;
+        }
+      } else {
+        typingElement.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
+
+      setTimeout(typeEffect, deleting ? 60 : 120);
+    }
+
+    typeEffect();
+
+    // ===== PARTICLE NETWORK =====
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 2 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.7;
+        this.speedY = (Math.random() - 0.5) * 0.7;
+        this.opacity = Math.random() * 0.4 + 0.3;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) {
+          this.speedX *= -1;
+        }
+
+        if (this.y < 0 || this.y > canvas.height) {
+          this.speedY *= -1;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+
+      for (let i = 0; i < 80; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    initParticles();
+
+    function connectParticles() {
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a; b < particles.length; b++) {
+          let dx = particles[a].x - particles[b].x;
+          let dy = particles[a].y - particles[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      connectParticles();
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+
+    // ===== PARALLAX PROFILE =====
+    const profileParallax = document.getElementById('profileParallax');
+
+    window.addEventListener('scroll', () => {
+      let scrollPosition = window.scrollY;
+      profileParallax.style.transform = `translateY(${-scrollPosition * 0.5}px)`;
+    });
+
+    // ===== COUNTER ANIMATION =====
+    const statNumbers = document.querySelectorAll('.stat-number');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = +entry.target.dataset.target;
+          let count = 0;
+
+          const increment = target / 100;
+
+          const updateCounter = () => {
+            count += increment;
+
+            if (count < target) {
+              if (target === 100) {
+                entry.target.textContent = Math.ceil(count) + '%';
+              } else {
+                entry.target.textContent = Math.ceil(count) + '+';
+              }
+
+              requestAnimationFrame(updateCounter);
+            } else {
+              if (target === 100) {
+                entry.target.textContent = target + '%';
+              } else {
+                entry.target.textContent = target + '+';
+              }
+            }
+          };
+
+          updateCounter();
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.5
+    });
+
+    statNumbers.forEach(num => {
+      counterObserver.observe(num);
+    });
+
+    // ===== SKILL BAR ANIMATION =====
+    const skillFills = document.querySelectorAll('.skill-fill');
+
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          skillFills.forEach((fill, index) => {
+            setTimeout(() => {
+              fill.style.width = fill.dataset.width;
+            }, index * 200);
+          });
+
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.4
+    });
+
+    const aboutSection = document.querySelector('#about');
+    skillObserver.observe(aboutSection);
+
+    // ===== CONTACT FORM =====
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      alert('Thank you for reaching out! Pascal will get back to you within 24 hours. 🚀');
+
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
